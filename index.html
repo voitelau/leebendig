@@ -75,11 +75,11 @@ dialog .fig.big{height:300px}.stage{background:var(--tex) 40px 200px/512px var(-
 .fld{display:block;margin-top:12px}.big3{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0}.big3 b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
 #toast{position:fixed;left:16px;right:16px;top:12px;max-width:488px;margin:auto;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;z-index:9}#toast:empty{display:none}#toast button{background:#474541;margin-left:8px}
 .stack{display:grid;gap:10px;margin-top:16px}.stack .sec{width:100%}.weg{color:#a3301a;font-weight:550}
-.marke{display:inline-flex;align-items:center;font-weight:800;font-size:26px;line-height:1;letter-spacing:.02em}.marke i{font-style:normal;color:var(--go)}.marke .m{transform:scaleX(-1)}.marke u{width:20px;height:5px;margin:0 -3px;background:var(--go)}
+.marke{display:flex;align-items:center;gap:2px;font-weight:800;font-size:28px;line-height:1}.marke svg{height:20.5px;flex:none}
 </style></head><body><div class="app"><main id="main"></main><div id="rest"></div><nav id="nav" aria-label="Hauptmenü"></nav></div><dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status"></div><input type="file" id="datei" hidden aria-label="Datei auswählen">
 <script src="trainer/katalog.js"></script><script src="trainer/buehne.js"></script>
 <script>{
-const VERSION='f4f1b91d';
+const VERSION='9308d4f3';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>String(n).replace('.',',');
 const I={auge:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',heute:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',plan:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',lib:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',log:'<path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5 9-10"/>',up:'<path d="M6 14l6-6 6 6"/>',dn:'<path d="M6 10l6 6 6-6"/>',mehr:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -205,8 +205,8 @@ const kgT=(x,k)=>x.bw?(k?`+${num(k)} kg`:'Körper'):x.bd?`Band ${num(k)}`:`${num
 const rp=e=>`${e.lo}–${e.hi} ${X(e.id).u}${e.s?' pro Seite':''}`,rs=e=>e.rx?e.rx.replace('-','–')+' Min.':e.rest+' Sek.';
 const btn=(a,l,c='',v='')=>`<button class="${c}" data-a="${a}" data-v="${v}">${l}</button>`;
 const icb=(a,i,l,v='')=>`<button class="sq" data-a="${a}" data-v="${v}" aria-label="${l}">${ic(i)}</button>`;
-/* Schriftzug: gespiegeltes E, Stange und E bilden eine Hantel */
-const MARKE='<div class="marke" role="img" aria-label="Leebendig">L<i class="m">E</i><u></u><i>E</i>BENDIG</div>';
+/* Schriftzug: Die beiden E sind Hantelscheiben auf der Stange (Form aus werkzeuge/icon.js) */
+const MARKE='<div class="marke" role="img" aria-label="Leebendig">L<svg viewBox="-186 -126 372 252"><path fill="#2f2d2a" d="M-60 -15H60V15H-60Z"/><path fill="#2f2d2a" d="M113 -26H178a8 8 0 0 1 8 8V18a8 8 0 0 1 -8 8H113Z"/><path fill="#c96442" d="M66 -126H178a8 8 0 0 1 8 8V-82a8 8 0 0 1 -8 8H114V74H178a8 8 0 0 1 8 8V118a8 8 0 0 1 -8 8H66a8 8 0 0 1 -8 -8V-118a8 8 0 0 1 8 -8Z"/><g transform="scale(-1 1)"><path fill="#2f2d2a" d="M113 -26H178a8 8 0 0 1 8 8V18a8 8 0 0 1 -8 8H113Z"/><path fill="#c96442" d="M66 -126H178a8 8 0 0 1 8 8V-82a8 8 0 0 1 -8 8H114V74H178a8 8 0 0 1 8 8V118a8 8 0 0 1 -8 8H66a8 8 0 0 1 -8 -8V-118a8 8 0 0 1 8 -8Z"/></g></svg>BENDIG</div>';
 const leerH=mitW=>`${mitW&&S.w?`<div class="stack">${btn('resume','Training fortsetzen','go')}</div>`:''}<div class="stack">${btn('new','Plan erstellen','go')}${btn('imp','Plan importieren','sec')}</div>
  <h2>Oder mit einer Vorlage starten</h2><ul class="list">${VOR.map((v,i)=>`<li><button class="lk" style="min-height:60px" data-a="vor" data-v="${i}"><span class="grow"><b>${v.name}</b><span class="mut">${v.de}. ${v.per} Trainings pro Woche</span></span></button></li>`).join('')}</ul>`;
 const V={
