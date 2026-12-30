@@ -88,7 +88,7 @@ dialog .fig.big{height:300px}.stage{background:var(--tex) 40px 200px/512px var(-
 </style></head><body><div class="app"><main id="main"></main><div id="rest"></div><nav id="nav" aria-label="Hauptmenü"></nav></div><dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status"></div><input type="file" id="datei" hidden aria-label="Datei auswählen">
 <script src="trainer/katalog.js"></script><script src="trainer/anleitungen.js"></script><script src="trainer/buehne.js"></script>
 <script>{
-const VERSION='819a2e15';
+const VERSION='c56f2def';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>String(n).replace('.',',');
 const I={stern:'<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.900l-5.300 2.800 1.100-5.900L3.500 9.700l5.900-.800z"/>',auge:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',heute:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',plan:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',lib:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',log:'<path d="M4 19h16M6 15l4-5 4 3 5-7M19 6h-4M19 6v4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5 9-10"/>',up:'<path d="M6 14l6-6 6 6"/>',li:'<path d="M14 6l-6 6 6 6"/>',re:'<path d="M10 6l6 6-6 6"/>',dn:'<path d="M6 10l6 6 6-6"/>',mehr:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
