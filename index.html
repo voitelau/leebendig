@@ -3,13 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leebendig</title>
 <meta name="description" content="Trainings-App für Krafttraining und Calisthenics. Alle Daten bleiben auf deinem Gerät.">
-<meta name="theme-color" content="#eee8dc">
+<meta name="theme-color" content="#e8e5de">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="schrift/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Onest;src:url(schrift/onest.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--bg:#eee8dc;--slab:#dcd4c5;--card:#fbf8f1;--ink:#2f2d2a;--mut:#655f55;--line:#d6cdbd;--go:#c96442;--go2:#a94e30;--hi:#d97757;--tint:#f3dccf;--tex:url(beton.webp);--ok:#5a6849;--okt:#dce0d0}
+:root{color-scheme:light;--bg:#e8e5de;--slab:#d8d4cb;--card:#faf8f4;--ink:#2f2d2a;--mut:#655f55;--line:#d2cdc3;--go:#c96442;--go2:#a94e30;--hi:#d97757;--tint:#f3dccf;--tex:url(beton.webp);--ok:#5a6849;--okt:#dce0d0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--tex) 0 0/512px var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -36,7 +36,7 @@ nav [aria-current]{color:var(--ink);font-weight:650}nav [aria-current] svg{color
 .week li{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mut)}
 .week b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:15px;font-weight:550;color:var(--ink)}
 .week .pl b{background:var(--card)}.week .dn b{background:var(--ok);color:#fff}.week .td b{box-shadow:0 0 0 2px var(--ink)}
-.prog{display:flex;gap:4px;margin:12px 0 16px}.prog i{flex:1;height:6px;border-radius:3px;background:#c1b8a8}.prog .f{background:var(--ink)}.prog .n{background:var(--go)}
+.prog{display:flex;gap:4px;margin:12px 0 16px}.prog i{flex:1;height:6px;border-radius:3px;background:#bbb6ab}.prog .f{background:var(--ink)}.prog .n{background:var(--go)}
 .list>li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list>li:last-child{border:0}
 .th{width:60px;height:52px;border-radius:14px;background:var(--slab);flex:none;overflow:hidden}.th .fig{height:100%}
@@ -57,7 +57,7 @@ nav [aria-current]{color:var(--ink);font-weight:650}nav [aria-current] svg{color
 .rest{background:var(--ink);color:#fff;padding:12px 16px;border-radius:22px 22px 0 0;position:relative;overflow:hidden}
 .rest i{position:absolute;left:0;top:0;height:5px;background:#d97757}.rest b{font-size:34px;letter-spacing:-.03em;line-height:1.1;display:block}.rest .mut{color:#d0ccc4}.rest button{background:#474541;padding:0 12px}
 .tip{background:var(--tint);border-radius:14px;padding:8px 14px;font-size:15px;margin:6px 0 10px}
-.dots{display:flex;gap:5px;overflow-x:auto;padding:2px}.dots button{flex:1;padding:0;min-width:24px;display:grid;align-items:center}.dots i{display:block;height:6px;border-radius:3px;background:#c1b8a8}.dots .f{background:var(--ok)}.dots .n{background:var(--go)}
+.dots{display:flex;gap:5px;overflow-x:auto;padding:2px}.dots button{flex:1;padding:0;min-width:24px;display:grid;align-items:center}.dots i{display:block;height:6px;border-radius:3px;background:#bbb6ab}.dots .f{background:var(--ok)}.dots .n{background:var(--go)}
 dialog{border:0;padding:20px 16px 24px;width:100%;max-width:520px;max-height:88%;margin:auto auto 0;border-radius:28px 28px 0 0;background:var(--tex) 0 0/512px var(--bg);color:inherit}
 dialog::backdrop{background:#2d2c2a80}
 dialog .fig.big{height:300px}.stage{background:var(--tex) 40px 200px/512px var(--slab);border-radius:22px;margin:14px 0;overflow:hidden}
@@ -79,7 +79,7 @@ dialog .fig.big{height:300px}.stage{background:var(--tex) 40px 200px/512px var(-
 </style></head><body><div class="app"><main id="main"></main><div id="rest"></div><nav id="nav" aria-label="Hauptmenü"></nav></div><dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status"></div><input type="file" id="datei" hidden aria-label="Datei auswählen">
 <script src="trainer/katalog.js"></script><script src="trainer/buehne.js"></script>
 <script>{
-const VERSION='9308d4f3';
+const VERSION='c5d62de9';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>String(n).replace('.',',');
 const I={auge:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',heute:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',plan:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',lib:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',log:'<path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5 9-10"/>',up:'<path d="M6 14l6-6 6 6"/>',dn:'<path d="M6 10l6 6 6-6"/>',mehr:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -376,6 +376,6 @@ try{Buehne.init({data:DATEN,sex:S.sex});window.Buehne={...Buehne,ok:1};setTimeou
 if(S.plans.length)dauer();
 /* Offline-Betrieb. Eine neue Version wird im Hintergrund geladen und erst auf Tippen aktiv. */
 if('serviceWorker'in navigator&&!VERSION.startsWith('__')){const sw=navigator.serviceWorker,hatte=!!sw.controller;let neu;
- sw.register('sw.js').then(r=>{const zeig=()=>{neu=r.waiting;if(neu&&sw.controller)toast('Neue Version verfügbar <button data-a="akt">Aktualisieren</button>',0)};zeig();r.addEventListener('updatefound',()=>r.installing?.addEventListener('statechange',zeig));document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&r.update().catch(()=>{}))}).catch(e=>console.error(e));
+ sw.register('sw.js').then(r=>{const zeig=()=>{neu=r.waiting;if(neu&&sw.controller)toast('Neue Version verfügbar <button data-a="akt">Aktualisieren</button>',0)};const folge=()=>r.installing?.addEventListener('statechange',zeig);zeig();folge();r.addEventListener('updatefound',folge);r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&r.update().catch(()=>{}))}).catch(e=>console.error(e));
  A.akt=()=>{save();neu?.postMessage('jetzt')};sw.addEventListener('controllerchange',()=>hatte&&location.reload())}
 }</script></body></html>
